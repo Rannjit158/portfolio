@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { EASE } from "./constants";
 
 // Clip-path block reveal for images / panels. The masked surface slides
@@ -11,6 +12,8 @@ export default function BlockReveal({
   amount = 0.25,
 }) {
   const reduced = useReducedMotion();
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount });
   if (reduced) return <div className={className}>{children}</div>;
 
   const closedByDirection = {
@@ -18,24 +21,24 @@ export default function BlockReveal({
     right: "inset(0 0 0 100%)",
     top: "inset(0 0 100% 0)",
   };
+  const closed = closedByDirection[direction] || closedByDirection.left;
 
   return (
-    <motion.div
-      className={className}
-      initial={{ clipPath: closedByDirection[direction] || closedByDirection.left }}
-      whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-      viewport={{ once: true, amount }}
-      transition={{ duration, ease: EASE }}
-    >
+    <div ref={ref} className={className}>
       <motion.div
-        className="h-full"
-        initial={{ scale: 1.08 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, amount }}
-        transition={{ duration: duration * 0.9, ease: EASE }}
+        initial={{ clipPath: closed }}
+        animate={{ clipPath: inView ? "inset(0 0% 0 0)" : closed }}
+        transition={{ duration, ease: EASE }}
       >
-        {children}
+        <motion.div
+          className="h-full"
+          initial={{ scale: 1.08 }}
+          animate={{ scale: inView ? 1 : 1.08 }}
+          transition={{ duration: duration * 0.9, ease: EASE }}
+        >
+          {children}
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
