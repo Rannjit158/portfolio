@@ -58,42 +58,38 @@ export default function SectionHeading({
 
   return (
     <div
-      className={`mb-16 flex flex-col ${centered ? "items-center text-center" : "items-start text-left"} ${className}`}
+      className={`mb-10 flex flex-col md:mb-12 ${centered ? "items-center text-center" : "items-start text-left"} ${className}`}
     >
       {eyebrow && (
         <Reveal>
-          <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
-            <span className="h-px w-6 bg-[var(--accent)]" aria-hidden="true" />
+          <span className="eyebrow">
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--accent)]" aria-hidden="true" />
             {eyebrow}
+            {centered && (
+              <span className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--accent)]" aria-hidden="true" />
+            )}
           </span>
         </Reveal>
       )}
 
-      <h2 className="mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">
+      <h2 className="mt-4 max-w-4xl text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-[1.08]">
         <span className="sr-only">{`${title}${accent ? ` ${accent}` : ""}`}</span>
         <AnimatedWords text={title} delay={0.05} />
         {accent && (
-          <span className="text-gradient animate-gradient-pan">
-            <AnimatedWords text={accent} delay={0.14} />
-          </span>
+          <>
+            {" "}
+            <span className="text-gradient animate-gradient-pan">
+              <AnimatedWords text={accent} delay={0.14} />
+            </span>
+          </>
         )}
       </h2>
-
-      <motion.span
-        aria-hidden="true"
-        className="mt-5 block h-px w-40 origin-left bg-gradient-to-r from-[var(--accent)] to-transparent"
-        initial={{ scaleX: 0, opacity: 0 }}
-        whileInView={{ scaleX: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.6 }}
-        transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
-        style={centered ? { left: "50%", x: "-50%" } : undefined}
-      />
 
       {description && (
         <Reveal delay={0.15}>
           <p
-            className={`mt-6 text-[var(--muted)] ${
-              centered ? "mx-auto max-w-xl" : "max-w-2xl"
+            className={`mt-5 text-base leading-relaxed text-[var(--muted)] md:text-lg ${
+              centered ? "mx-auto max-w-2xl" : "max-w-2xl"
             }`}
           >
             {description}

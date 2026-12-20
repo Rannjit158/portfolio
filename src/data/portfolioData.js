@@ -45,6 +45,13 @@ export const personalInfo = {
 
 export const heroBadges = ["Laravel", "React", "Next.js", "Figma", "MySQL"];
 
+// Hero counters — keep these honest; they animate up on load.
+export const heroStats = [
+  { value: 1, suffix: "+", label: "Year of experience" },
+  { value: 4, suffix: "+", label: "Projects shipped" },
+  { value: 15, suffix: "+", label: "Technologies" },
+];
+
 export const typedPhrases = [
   "Laravel Developer",
   "React Developer",
@@ -423,18 +430,31 @@ export const projects = [
     liveUrl: "College Project",
     githubUrl: "#",
   },
+  {
+    id: 5,
+    categories: ["fullstack", "laravel", "flutter"],
+    image: "image/trubond.png",
+    num: "05",
+    thumbBg: "linear-gradient(135deg,#0f1f0f,#142814)",
+    accentBar: "linear-gradient(90deg,#00D9A3,#00ff88)",
+    tags: ["Laravel", "Flutter", "MySQL"],
+    title: "Trubond",
+    desc: "TruBond is a digital distribution and management platform designed for the construction chemical industry. It connects administrators, dealers, retailers, masons, and customers through a centralized system, simplifying product distribution, order management, inventory tracking, and customer engagement.",
+    liveUrl: "https://trubondchemical.com/",
+    githubUrl: "#",
+  },
 ];
 
 export const workHistory = [
-  // {
-  //   date: "2025 — Present",
-  //   title: "Laravel Developer",
-  //   company: "Ratoguras Technology Pvt.Ltd · Full-time",
-  //   desc:"Developing scalable web applications and backend systems using Laravel, building REST APIs, implementing business logic, managing databases, and integrating modern frontend technologies.",
-  //   techs: ["Laravel", "React", "MySQL"],
-  // },
   {
-    date: "2025-present",
+    date: "2026 — Present",
+    title: "Full Stack Developer",
+    company: "MatinSoftec Pvt.Ltd · Full-time",
+    desc:"Developing scalable web applications and backend systems using Laravel, building REST APIs, implementing business logic, managing databases, and integrating modern frontend technologies.",
+    techs: ["Laravel", "React", "MySQL"],
+  },
+  {
+    date: "2025-2026",
     title: "Full-Stack Developer",
     company: "Ratoguras Technology Pvt.Ltd · Full-time",
     desc: "Building and maintaining full-stack web applications, developing responsive user interfaces, integrating Laravel APIs, and delivering reliable solutions tailored to client requirements.",
@@ -447,7 +467,7 @@ export const education = [
     date: "2022 — present",
     title: "BSc. Computer Science & Information Technology",
     company: "Hiamlaya Darshan College ·(Affiliated to Tribhuvan University)",
-    desc: "Bachelor Running",
+
     techs: [],
   },
   {

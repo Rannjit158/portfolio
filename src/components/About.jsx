@@ -8,6 +8,7 @@ import BlockReveal from "./animations/BlockReveal";
 import { Stagger, StaggerItem } from "./animations/Stagger";
 import AnimatedCard from "./ui/AnimatedCard";
 import CvButton from "./ui/CvButton";
+import SectionHeading from "./ui/SectionHeading";
 import { FaFileDownload } from "react-icons/fa";
 
 export default function About() {
@@ -44,17 +45,23 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="relative py-28">
-      {/* subtle decorative glow */}
-      <div className="pointer-events-none absolute left-0 top-1/3 h-64 w-64 rounded-full bg-[var(--accent)] opacity-[0.05] blur-[120px]" />
+    <section id="about" className="section">
+      <div className="aurora left-[-10%] top-1/3 h-72 w-72 bg-[var(--accent)] opacity-[0.06]" aria-hidden="true" />
 
-      <div className="container mx-auto px-6">
-        <div className="grid items-center gap-16 md:grid-cols-2">
+      <div className="container">
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           {/* PROFILE VIEW */}
-          <div className="relative mx-auto w-full max-w-[420px]">
+          <div className="relative mx-auto w-full max-w-[400px] lg:max-w-none">
+            {/* offset frame accent */}
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-4 -right-4 hidden h-full w-full rounded-[28px] border border-[rgba(0,217,163,0.25)] sm:block"
+              animate={{ x: [0, 6, 0], y: [0, 6, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            />
             <BlockReveal direction="left">
-              <div className="rounded-3xl bg-gradient-to-br from-[var(--accent)] via-[var(--accent2)] to-[var(--accent)] p-[2px] shadow-[0_20px_60px_-20px_rgba(0,217,163,0.35)]">
-                <div className="relative aspect-[4/5] min-h-[400px] overflow-hidden rounded-3xl bg-[#0b1116]">
+              <div className="rounded-[28px] bg-gradient-to-br from-[var(--accent)] via-[var(--accent2)] to-[var(--accent3)] p-[1.5px] shadow-[0_30px_80px_-30px_rgba(0,217,163,0.4)]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[27px] bg-[#0b1116]">
                   {/* placeholder underneath the photo (visible only while it loads) */}
                   <div className="absolute inset-0 z-0 flex items-center justify-center" aria-hidden="true">
                     <div className="shimmer absolute inset-0" />
@@ -63,7 +70,6 @@ export default function About() {
                     </span>
                   </div>
 
-                  {/* portrait — always fully visible once the browser decodes it */}
                   {imgFailed ? (
                     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0D1117] to-[#111820]">
                       <span className="text-gradient text-[92px] font-extrabold leading-none">
@@ -81,19 +87,17 @@ export default function About() {
                       alt={`${personalInfo.name} — profile photo`}
                       decoding="async"
                       onError={() => setImgIdx((i) => i + 1)}
-                      className="absolute inset-0 z-10 h-full w-full object-cover"
+                      className="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-105"
                     />
                   )}
 
                   {/* bottom info strip */}
-                  <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-5 pt-16">
-                    <div className="text-lg font-bold">{personalInfo.name}</div>
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-5 pt-20">
+                    <div className="font-head text-lg font-bold">{personalInfo.name}</div>
                     <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
                       {personalInfo.role}
                     </div>
-
-                    {/* social chips */}
-                    <div className="mt-3 flex gap-2">
+                    <div className="pointer-events-auto mt-3 flex gap-2">
                       {socials.map(({ label, href, Icon }) => (
                         <a
                           key={label}
@@ -102,7 +106,7 @@ export default function About() {
                           rel={href.startsWith("http") ? "noreferrer" : undefined}
                           aria-label={label}
                           title={label}
-                          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[var(--text)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(0,217,163,0.5)] hover:text-[var(--accent)]"
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[var(--text)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(0,217,163,0.6)] hover:bg-[rgba(0,217,163,0.12)] hover:text-[var(--accent)]"
                         >
                           <Icon className="text-sm" />
                         </a>
@@ -111,8 +115,11 @@ export default function About() {
                   </div>
 
                   {/* status chip */}
-                  <div className="absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full border border-[var(--border)] bg-black/40 px-3 py-1.5 backdrop-blur-md">
-                    <span className="animate-pulse h-2 w-2 rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]" />
+                  <div className="absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full border border-white/10 bg-black/50 px-3 py-1.5 backdrop-blur-md">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping-soft absolute inline-flex h-full w-full rounded-full bg-[var(--accent)]" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
+                    </span>
                     <span className="font-mono text-[10px] text-[var(--text)]">
                       {personalInfo.status}
                     </span>
@@ -120,59 +127,42 @@ export default function About() {
                 </div>
               </div>
             </BlockReveal>
-
-            {/* floating frame accent */}
-            <motion.div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-6 -right-6 h-40 w-40 rounded-2xl border border-[rgba(0,217,163,0.25)]"
-              animate={{ y: [0, -10, 0], rotate: [0, 3, 0] }}
-              transition={{
-                duration: 7,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
           </div>
 
           {/* TEXT */}
           <div>
-            <Reveal>
-              <span className="mb-4 inline-block font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
-                About Me
-              </span>
-            </Reveal>
+            <SectionHeading
+              align="left"
+              eyebrow="About Me"
+              title="Turning ideas into"
+              accent="digital reality"
+              className="!mb-8"
+            />
 
-            <Reveal variant="blur" delay={0.05}>
-              <h2 className="mb-6 text-4xl font-extrabold leading-tight">
-                Turning ideas into <br />
-                <span className="text-gradient">digital reality</span>
-              </h2>
-            </Reveal>
-
-            <Reveal delay={0.15}>
-              <p className="mb-4 leading-relaxed text-[var(--muted)]">
+            <Reveal delay={0.1}>
+              <p className="mb-4 text-base leading-relaxed text-[var(--muted)] md:text-[17px]">
                 {personalInfo.aboutDesc1}
               </p>
             </Reveal>
 
-            <Reveal delay={0.22}>
-              <p className="mb-8 leading-relaxed text-[var(--muted)]">
+            <Reveal delay={0.18}>
+              <p className="mb-10 text-base leading-relaxed text-[var(--muted)] md:text-[17px]">
                 {personalInfo.aboutDesc2}
               </p>
             </Reveal>
 
             {/* FACTS */}
-            <Stagger className="mb-8 grid grid-cols-2 gap-4" staggerChildren={0.08}>
+            <Stagger className="mb-10 grid grid-cols-2 gap-3 sm:gap-4" staggerChildren={0.08}>
               {facts.map((f) => (
-                <StaggerItem key={f.label}>
-                  <AnimatedCard tilt={4}>
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 transition-colors duration-300 hover:border-[rgba(0,217,163,0.25)]">
-                      <div className="mb-1 font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                <StaggerItem key={f.label} className="h-full">
+                  <AnimatedCard tilt={4} lift={-4} className="h-full">
+                    <div className="surface surface-hover h-full !rounded-2xl p-4 sm:p-5">
+                      <div className="mb-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--muted)]">
                         {f.label}
                       </div>
                       <div
-                        className={`text-sm font-medium ${
-                          f.highlight ? "text-[var(--accent)]" : ""
+                        className={`text-sm font-semibold sm:text-[15px] ${
+                          f.highlight ? "text-[var(--accent)]" : "text-[var(--text)]"
                         }`}
                       >
                         {f.val}
@@ -185,7 +175,7 @@ export default function About() {
 
             {/* CV CTA */}
             <Reveal delay={0.1}>
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <CvButton
                   variant="primary"
                   icon={<FaFileDownload size={15} />}

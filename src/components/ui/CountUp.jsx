@@ -25,6 +25,7 @@ export default function CountUp({
       delay,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => setValue(Number(v.toFixed(decimals))),
+      onComplete: () => setValue(to),
     });
     return () => {
       controls.stop();

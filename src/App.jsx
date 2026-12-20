@@ -30,7 +30,7 @@ function App() {
       <ScrollProgress />
       <CustomCursor />
       <CursorGlow />
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="relative min-h-screen">
         <Navbar />
         <main>
           <Hero />

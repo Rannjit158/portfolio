@@ -446,7 +446,7 @@ function CvSheet({ onClose }) {
               <Reveal>
                 <p className="cv-muted cv-body">{cvMeta.summary}</p>
               </Reveal>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {cvMeta.highlights.map((h, i) => (
                   <Reveal key={i} delay={i * 0.05}>
                     <div className="cv-block">
@@ -507,7 +507,7 @@ function CvSheet({ onClose }) {
               <SectionTitle id="cv-skills" index="05">
                 Technical Skills
               </SectionTitle>
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 {cvSkillGroups.map((g, gi) => (
                   <Reveal key={g.title} delay={gi * 0.06}>
                     <div className="cv-block">
@@ -520,7 +520,7 @@ function CvSheet({ onClose }) {
             </section>
 
             {/* STRENGTHS + LANGUAGES */}
-            <section className="grid gap-8 sm:grid-cols-2">
+            <section className="grid grid-cols-1 gap-8 sm:grid-cols-2">
               <div>
                 <SectionTitle index="06">Strengths</SectionTitle>
                 <ul className="flex flex-col gap-2">

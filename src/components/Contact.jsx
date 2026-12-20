@@ -15,7 +15,7 @@ import { CV_OPEN_EVENT } from "../hooks/useCvDownload";
 import Reveal from "./animations/Reveal";
 import { Stagger, StaggerItem } from "./animations/Stagger";
 import SectionHeading from "./ui/SectionHeading";
-import AnimatedCard from "./ui/AnimatedCard";
+import { ArrowUpRight } from "lucide-react";
 import AnimatedButton from "./ui/AnimatedButton";
 
 const channels = [
@@ -134,64 +134,85 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative z-10 py-28">
-      <div className="container mx-auto px-6">
-        {/* HEADER */}
+    <section id="contact" className="section section-alt">
+      <div className="container">
         <SectionHeading
           eyebrow="Get In Touch"
           title="Let's build something"
-          accent="amazing together"
+          accent="great together"
           description="Have a project in mind? I'd love to hear about it. Send me a message and I'll get back to you within 24 hours."
         />
 
-        {/* GRID */}
-        <div className="grid gap-12 lg:grid-cols-2">
-          {/* LEFT */}
-          <Stagger className="flex flex-col gap-6" staggerChildren={0.09}>
-            {channels.map((ch) => {
-              const Icon = ch.icon;
-              const card = (
-                <AnimatedCard tilt={4}>
-                  <div className="flex items-center gap-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 transition-all duration-300 hover:border-[rgba(0,217,163,0.2)] hover:bg-[var(--card-h)]">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[rgba(0,217,163,0.2)] bg-[rgba(0,217,163,0.1)] text-lg text-[var(--accent)]">
-                      <Icon size={20} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="mb-1 font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
-                        {ch.label}
-                      </div>
-                      <div className="truncate text-sm font-medium text-[var(--text)]">
-                        {ch.val}
-                      </div>
-                    </div>
-                  </div>
-                </AnimatedCard>
-              );
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+          {/* LEFT — channels */}
+          <Reveal variant="slideLeft" className="h-full">
+            <div className="surface relative flex h-full flex-col overflow-hidden p-6 sm:p-8">
+              <div className="aurora -left-16 -top-16 h-52 w-52 bg-[var(--accent)] opacity-[0.1]" aria-hidden="true" />
 
-              return (
-                <StaggerItem key={ch.label}>
-                  {ch.onClick ? (
-                    <button
-                      type="button"
-                      onClick={ch.onClick}
-                      className="block w-full cursor-pointer text-left"
-                    >
-                      {card}
-                    </button>
-                  ) : (
-                    <a href={ch.href} target={ch.target} rel="noreferrer" className="block">
-                      {card}
-                    </a>
-                  )}
-                </StaggerItem>
-              );
-            })}
-          </Stagger>
+              <div className="relative mb-6 flex items-center gap-3">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping-soft absolute inline-flex h-full w-full rounded-full bg-[var(--accent)]" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
+                </span>
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
+                  {personalInfo.status}
+                </span>
+              </div>
+              <h3 className="relative mb-2 text-2xl font-bold">Reach me directly</h3>
+              <p className="relative mb-7 text-sm leading-relaxed text-[var(--muted)]">
+                Prefer a quick chat? Pick whichever channel suits you best.
+              </p>
 
-          {/* RIGHT */}
-          <Reveal delay={0.1} variant="slideRight">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <Stagger className="relative flex flex-col gap-3" staggerChildren={0.07}>
+                {channels.map((ch) => {
+                  const Icon = ch.icon;
+                  const row = (
+                    <span className="group flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-white/[0.02] p-3.5 transition-all duration-300 hover:translate-x-1 hover:border-[rgba(0,217,163,0.3)] hover:bg-[rgba(0,217,163,0.05)]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[rgba(0,217,163,0.22)] bg-[rgba(0,217,163,0.08)] text-[var(--accent)] transition-transform duration-300 group-hover:scale-110">
+                        <Icon size={18} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                          {ch.label}
+                        </span>
+                        <span className="block truncate text-sm font-medium text-[var(--text)]">
+                          {ch.val}
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        size={16}
+                        className="shrink-0 text-[var(--muted)] opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)] group-hover:opacity-100"
+                      />
+                    </span>
+                  );
+
+                  return (
+                    <StaggerItem key={ch.label}>
+                      {ch.onClick ? (
+                        <button type="button" onClick={ch.onClick} className="block w-full cursor-pointer text-left">
+                          {row}
+                        </button>
+                      ) : (
+                        <a href={ch.href} target={ch.target} rel="noreferrer" className="block no-underline">
+                          {row}
+                        </a>
+                      )}
+                    </StaggerItem>
+                  );
+                })}
+              </Stagger>
+            </div>
+          </Reveal>
+
+          {/* RIGHT — form */}
+          <Reveal delay={0.1} variant="slideRight" className="h-full">
+            <form onSubmit={handleSubmit} className="surface flex h-full flex-col gap-5 p-6 sm:p-8">
+              <div>
+                <h3 className="mb-1 text-2xl font-bold">Send a message</h3>
+                <p className="text-sm text-[var(--muted)]">All fields are required.</p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <InputField
                   label="Your Name"
                   name="name"
@@ -200,7 +221,6 @@ export default function Contact() {
                   value={form.name}
                   onChange={handleChange}
                 />
-
                 <InputField
                   label="Email Address"
                   name="email"
@@ -232,6 +252,7 @@ export default function Contact() {
                 {status && status !== "sending" && (
                   <motion.div
                     key={status}
+                    role="status"
                     initial={{ opacity: 0, y: 8, height: 0 }}
                     animate={{ opacity: 1, y: 0, height: "auto" }}
                     exit={{ opacity: 0, y: -8, height: 0 }}
@@ -246,7 +267,7 @@ export default function Contact() {
                 type="submit"
                 magnetic={false}
                 disabled={status === "sending"}
-                wrapperClassName="w-full"
+                wrapperClassName="w-full mt-auto"
                 className="w-full justify-center"
               >
                 {status === "sending" ? (
@@ -282,7 +303,7 @@ function InputField({ label, name, type, placeholder, value, onChange }) {
           value={value}
           onChange={onChange}
           required
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm text-[var(--text)] outline-none transition-all duration-300 focus:border-[var(--accent)] focus:ring-2 focus:ring-[rgba(0,217,163,0.15)]"
+          className="w-full rounded-xl border border-[var(--border-strong)] bg-black/20 px-4 py-3.5 placeholder:text-[var(--muted)]/50 hover:border-white/20 text-sm text-[var(--text)] outline-none transition-all duration-300 focus:border-[var(--accent)] focus:ring-2 focus:ring-[rgba(0,217,163,0.15)]"
         />
       </label>
     </div>
@@ -303,7 +324,7 @@ function TextArea({ label, name, placeholder, value, onChange }) {
           value={value}
           onChange={onChange}
           required
-          className="min-h-[140px] w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm text-[var(--text)] outline-none transition-all duration-300 focus:border-[var(--accent)] focus:ring-2 focus:ring-[rgba(0,217,163,0.15)]"
+          className="min-h-[150px] w-full resize-y rounded-xl border border-[var(--border-strong)] bg-black/20 px-4 py-3.5 placeholder:text-[var(--muted)]/50 hover:border-white/20 text-sm text-[var(--text)] outline-none transition-all duration-300 focus:border-[var(--accent)] focus:ring-2 focus:ring-[rgba(0,217,163,0.15)]"
         />
       </label>
     </div>
